@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
 
       - name: Terraform Module Releaser
-        uses: techpivot/terraform-module-releaser@5f3fc036202008b9a2d3ab5dbb1e4a734cd90e4d #v2
+        uses: techpivot/terraform-module-releaser@v2.2.0
