@@ -15,9 +15,9 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.0 # nosemgrep: actions.lock is not recognized by the pinning rule yet
+      - uses: actions/checkout@v7.0.0 # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.git -- actions.lock is not recognized by the pinning rule yet
       - name: "Install Terraform CLI"
-        uses: hashicorp/setup-terraform@v4.0.1 # nosemgrep: actions.lock is not recognized by the pinning rule yet
+        uses: hashicorp/setup-terraform@v4.0.1 # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.git -- actions.lock is not recognized by the pinning rule yet
         with:
           terraform_version: latest
       - name: Check format
@@ -42,7 +42,7 @@ jobs:
             "stackit-identity-federation",
           ]
     steps:
-      - uses: actions/checkout@v7.0.0 # nosemgrep: actions.lock is not recognized by the pinning rule yet
+      - uses: actions/checkout@v7.0.0 # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.git -- actions.lock is not recognized by the pinning rule yet
 
       - name: "Resolve Terraform version"
         id: terraform-version
@@ -72,7 +72,7 @@ jobs:
       - name: "Install Terraform CLI"
         # Third-party action, pin to commit SHA!
         # See https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions
-        uses: hashicorp/setup-terraform@v4.0.1 # nosemgrep: actions.lock is not recognized by the pinning rule yet
+        uses: hashicorp/setup-terraform@v4.0.1 # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.git -- actions.lock is not recognized by the pinning rule yet
         with:
           terraform_version: ${{ steps.terraform-version.outputs.version }}
 
@@ -104,12 +104,12 @@ jobs:
             "stackit-identity-federation",
           ]
     steps:
-      - uses: actions/checkout@v7.0.0 # nosemgrep: actions.lock is not recognized by the pinning rule yet
+      - uses: actions/checkout@v7.0.0 # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.git -- actions.lock is not recognized by the pinning rule yet
         with:
           ref: ${{ github.event.pull_request.head.ref }}
 
       - name: Check and update terraform docs
-        uses: terraform-docs/gh-actions@v1.4.1 # nosemgrep: actions.lock is not recognized by the pinning rule yet
+        uses: terraform-docs/gh-actions@v1.4.1 # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.git -- actions.lock is not recognized by the pinning rule yet
         with:
           working-dir: ${{ matrix.terraform_module }}
           output-file: README.md

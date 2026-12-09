@@ -82,6 +82,7 @@ resource "stackit_objectstorage_credential" "credential" {
 }
 
 resource "aws_s3_bucket_lifecycle_configuration" "bucket_lifecycle" {
+  # checkov:skip=CKV_AWS_300: expiration only; STACKIT object storage does not need multipart abort handling
   count  = var.object_expiration_days != null ? 1 : 0
   bucket = stackit_objectstorage_bucket.bucket.name
 
