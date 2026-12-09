@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7.0.1 # nosemgrep: actions.lock is not recognized by the pinning rule yet
 
       - name: Terraform Module Releaser
-        uses: techpivot/terraform-module-releaser@v2.2.0
+        uses: techpivot/terraform-module-releaser@v2.2.0 # nosemgrep: actions.lock is not recognized by the pinning rule yet
