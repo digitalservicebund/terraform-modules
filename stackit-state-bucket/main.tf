@@ -1,4 +1,5 @@
 module "object_storage" {
+  # checkov:skip=CKV_TF_1: module is pinned to a released version tag
   source                         = "github.com/digitalservicebund/terraform-modules?ref=stackit-object-storage/v1.1.0"
   project_id                     = var.project_id
   bucket_name                    = var.state_bucket_name
