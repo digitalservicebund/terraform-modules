@@ -1,4 +1,4 @@
-name: DevGuard
+name: DevGuard Scan
 
 on:
   push:
