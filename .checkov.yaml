@@ -1,3 +1,0 @@
-# Test fixtures contain mock values that trip the secrets scanner (CKV_SECRET_6)
-skip-path:
-  - "stackit-.*/tests/.*"
