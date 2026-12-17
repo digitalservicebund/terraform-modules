@@ -105,6 +105,12 @@ variable "external_secret_manifest" {
   default     = null
 }
 
+variable "enable_manifest_creation" {
+  description = "Set to true to create an External Secret manifest for Kubernetes to access the created credentials."
+  type        = bool
+  default     = true
+}
+
 variable "external_secret_store_name" {
   description = "Name of the Kubernetes SecretStore referenced by the generated ExternalSecret."
   type        = string

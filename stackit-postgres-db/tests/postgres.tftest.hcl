@@ -350,6 +350,27 @@ run "external_secret_manifest_and_namespace_missing" {
   ]
 }
 
+run "disable_manifest_creation" {
+  command = apply
+
+  variables {
+    name                       = "test-no-manifest"
+    manage_user_password       = true
+    secret_manager_instance_id = "mock-vault"
+    enable_manifest_creation   = false
+  }
+
+  assert {
+    condition     = length(local_file.external_secret_manifest) == 0
+    error_message = "External Secret manifest should not be created when enable_manifest_creation is false"
+  }
+
+  assert {
+    condition     = length(vault_kv_secret_v2.postgres_admin_credentials) == 1
+    error_message = "Credentials should still be stored in Secrets Manager when enable_manifest_creation is false"
+  }
+}
+
 run "config_map_manifest" {
   command = apply
 
