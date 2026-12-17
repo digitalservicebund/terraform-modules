@@ -92,7 +92,7 @@ If `manage_user_password` is set to `true` (the default):
 2. **Manifest Generation:** It writes a local YAML file containing an `ExternalSecret` resource (and optionally a `ConfigMap`).
 3. **Kubernetes Sync:** Once the manifest is applied to your cluster, the External Secrets Operator fetches the credentials from Secrets Manager and materializes them as a Kubernetes Secret.
 
-With `manage_user_password = true` you **must** also set `external_secret_manifest` and `kubernetes_namespace`, otherwise the apply fails with a precondition error.
+With `manage_user_password = true` you **must** also set `external_secret_manifest` and `kubernetes_namespace`, otherwise the apply fails with a precondition error. If you only want the credentials in Secrets Manager and maintain the Kubernetes manifests yourself, set `enable_manifest_creation = false` to skip the `ExternalSecret` manifest.
 
 Because the module writes local files, run it where those files can be committed (typically locally, not in CI).
 
@@ -163,6 +163,7 @@ Written to `config_map_manifest`. If the variable is not set, no ConfigMap is ge
 | <a name="input_database_names"></a> [database\_names](#input\_database\_names) | List of database names to create. If empty, defaults to a single database named after the instance. | `set(string)` | `[]` | no |
 | <a name="input_disk_size"></a> [disk\_size](#input\_disk\_size) | Size of the instance disk volume. Its value range is from 5 GB to 4000 GB. | `number` | n/a | yes |
 | <a name="input_disk_type"></a> [disk\_type](#input\_disk\_type) | Specifies the storage performance class. e.g. premium-perf6-stackit | `string` | `"premium-perf6-stackit"` | no |
+| <a name="input_enable_manifest_creation"></a> [enable\_manifest\_creation](#input\_enable\_manifest\_creation) | Set to true to create an External Secret manifest for Kubernetes to access the created credentials. | `bool` | `true` | no |
 | <a name="input_engine_version"></a> [engine\_version](#input\_engine\_version) | Specifies the postgres version. | `string` | `"17"` | no |
 | <a name="input_external_secret_manifest"></a> [external\_secret\_manifest](#input\_external\_secret\_manifest) | Path where the external secret manifest will be stored at | `string` | `null` | no |
 | <a name="input_external_secret_store_name"></a> [external\_secret\_store\_name](#input\_external\_secret\_store\_name) | Name of the Kubernetes SecretStore referenced by the generated ExternalSecret. | `string` | `"secret-store"` | no |

@@ -130,14 +130,14 @@ resource "vault_kv_secret_v2" "postgres_user_credentials" {
 }
 
 resource "local_file" "external_secret_manifest" {
-  count = var.manage_user_password ? 1 : 0
+  count = var.manage_user_password && var.enable_manifest_creation ? 1 : 0
 
   lifecycle {
     precondition {
-      # Only create the file if manage_user_password is set (otherwise the resource would not be created at all)
-      # and error out if the filename was not provided.
+      # Only create the file if manage_user_password and enable_manifest_creation are set (otherwise the resource
+      # would not be created at all) and error out if the filename was not provided.
       condition     = var.external_secret_manifest != null && var.kubernetes_namespace != null
-      error_message = "You enabled 'manage_user_password' but did not provide 'external_secret_manifest' and/or 'kubernetes_namespace'."
+      error_message = "You enabled 'manage_user_password' but did not provide 'external_secret_manifest' and/or 'kubernetes_namespace'. Please add them to your module call or disable the manifest creation with 'enable_manifest_creation = false'."
     }
   }
 
