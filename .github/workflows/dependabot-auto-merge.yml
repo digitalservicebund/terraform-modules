@@ -1,0 +1,50 @@
+name: Dependabot auto-merge
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  auto-merge:
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # This workflow uses base-branch code only; never check out the PR head.
+      - name: Fetch verified Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v3.1.0 # nosemgrep: github-actions-mutable-action-tag -- actions.lock is not recognized by the pinning rule yet
+
+      - name: Check that every dependency is owned by digitalservicebund
+        id: eligibility
+        env:
+          DEPENDENCIES: ${{ steps.metadata.outputs.updated-dependencies-json }}
+        run: |
+          eligible=$(jq -r '
+            length > 0 and all(.[];
+              (.packageEcosystem == "terraform" and
+                (.dependencyName | test("^[^:]+::github::digitalservicebund/[a-z0-9_.-]+(::.+)?$"; "i"))) or
+              (.packageEcosystem == "github_actions" and
+                (.dependencyName | test("^digitalservicebund/[a-z0-9_.-]+([/@].+)?$"; "i")))
+            )
+          ' <<< "$DEPENDENCIES")
+          echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
+
+      - name: Enable squash auto-merge
+        if: steps.eligibility.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "$PR_NUMBER" --auto --squash --match-head-commit "$HEAD_SHA"
